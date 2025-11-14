@@ -1,0 +1,118 @@
+:root{
+    --primary-color: #1abc9c;
+    --accent: #63d4a6;
+    --bg: #f4f7f6;
+    --text: #263238;
+    --muted:#6b7280;
+    --card-bg: #ffffff;
+    --border: #eaeff2;
+    --menu-active-bg: #e5f7f2;
+    --shadow: 0 4px 8px rgba(0,0,0,0.05);
+    --hover-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0;font-family: Inter, Arial, sans-serif}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);}
+
+/* Layout */
+.dashboard-container{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+    width:250px;background:var(--card-bg);padding:22px;border-right:1px solid var(--border);
+    display:flex;flex-direction:column;gap:12px;
+    box-shadow: var(--shadow);
+}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo-icon{background:var(--primary-color);color:#fff;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-weight:700;color:var(--text);font-size:1.05rem}
+.logo-subtext{font-size:0.8rem;color:var(--muted);margin-left:56px;margin-top:-6px}
+
+.menu-header{font-size:0.78rem;color:var(--muted);text-transform:uppercase;margin:8px 0 6px;font-weight:600}
+
+.menu{display:flex;flex-direction:column;gap:6px}
+.menu-item{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;
+    transition: background-color .18s, color .18s, transform .12s;
+    position:relative;
+}
+.menu-item i{width:22px;text-align:center;font-size:16px;color:var(--primary-color)}
+.menu-item .menu-text{font-size:0.95rem}
+
+.menu-item:hover{background:#f0fffb;color:var(--primary-color);transform:translateX(6px)}
+.menu-item.active{background:var(--menu-active-bg);color:var(--primary-color);font-weight:700}
+.menu-item.active i{color:var(--primary-color)}
+.menu-bottom{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--border)}
+
+/* Main content */
+.main-content{flex:1;padding:28px;overflow:auto}
+
+/* Header */
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.header-title{font-size:1.8rem;font-weight:800;color:var(--text)}
+.header-subtitle{color:var(--muted);margin-top:6px;font-size:0.95rem}
+.header-actions{display:flex;gap:12px;align-items:center}
+
+/* Search box */
+.search-box{position:relative}
+.search-box input{padding:10px 38px 10px 14px;border-radius:10px;border:1px solid var(--border);min-width:200px}
+.search-box i{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+/* Overview cards */
+.overview-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.card{background:var(--card-bg);padding:14px;border-radius:12px;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--hover-shadow)}
+.square-card{position:relative;padding:0;padding-bottom:70%}
+.card-details{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.card-icon{width:48px;height:48px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.icon-green{background:var(--primary-color)}
+.cart-icon{background:#63d4a6}
+.users-icon{background:#5bc0de}
+.product-icon{background:#f39c12}
+.card-percentage{font-size:0.9rem;color:var(--primary-color);font-weight:700}
+.card-label{color:var(--muted);font-weight:600;margin-top:auto;margin-bottom:6px}
+.card-value{font-size:1.8rem;font-weight:900;color:var(--text)}
+
+/* Bottom sections */
+.bottom-sections{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.section-panel{background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:var(--shadow);min-height:220px;transition:transform .28s,box-shadow .28s}
+.section-panel:hover{transform:translateY(-6px);box-shadow:var(--hover-shadow)}
+.section-panel h2{font-size:1.05rem;margin-bottom:10px;color:var(--text)}
+
+/* Empty state */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:80%;color:#cbd5e1;font-style:italic;text-align:center}
+.empty-state i{font-size:36px;margin-bottom:8px}
+
+/* Content card + table */
+.content-card{background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+.content-card h3{font-size:1rem;margin-bottom:12px;color:var(--text)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:var(--card-bg);border-radius:8px;overflow:hidden}
+table thead th{background:linear-gradient(90deg,#f0fdfa,#e6fff8);color:var(--text);padding:12px 14px;text-align:left;font-weight:700;font-size:12px}
+table tbody td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text)}
+table tbody tr:hover{background:#fbfffe}
+
+/* Badges & buttons */
+.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.badge-active{background:#dcfce7;color:#166534}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(90deg,var(--primary-color),var(--accent));color:white}
+.btn-danger{background:#ef4444;color:white}
+.btn-primary:hover,.btn-danger:hover{transform:translateY(-3px);box-shadow:var(--hover-shadow)}
+
+/* Responsive */
+@media (max-width:1200px){
+    .overview-cards{grid-template-columns:repeat(2,1fr)}
+    .bottom-sections{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+    .dashboard-container{flex-direction:column}
+    .sidebar{width:100%;position:relative;height:auto;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;align-items:center;padding:12px 14px;gap:8px}
+    .logo-text,.logo-subtext,.menu-header,.menu-item .menu-text{display:none}
+    .menu{flex-direction:row;gap:6px;overflow:auto}
+    .main-content{margin-top:12px;padding:16px}
+    .overview-cards{grid-template-columns:1fr}
+}
